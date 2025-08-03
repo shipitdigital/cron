@@ -22,8 +22,17 @@ const makeRequest = () => {
   req.end();
 };
 
+// Initialize lastUtcMinute with the current UTC minute
+let lastUtcMinute = new Date().getUTCMinutes();
+
 // Make the first request immediately
 makeRequest();
 
-// Then make a request every minute
-setInterval(makeRequest, 60 * 1000);
+// Check every 3 seconds if the UTC minute has changed
+setInterval(() => {
+  const currentUtcMinute = new Date().getUTCMinutes();
+  if (currentUtcMinute !== lastUtcMinute) {
+    makeRequest();
+    lastUtcMinute = currentUtcMinute;
+  }
+}, 3 * 1000);
